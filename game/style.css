@@ -1,0 +1,397 @@
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #263b63, #0b1020 65%);
+    color: white;
+    overflow: hidden;
+}
+
+.game {
+    width: 100%;
+    max-width: 520px;
+    height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.balance {
+    margin-top: 6px;
+    opacity: .85;
+}
+
+.multiplier {
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.08);
+}
+
+.multiplier small {
+    display: block;
+    opacity: .7;
+}
+
+.multiplier strong {
+    font-size: 25px;
+}
+
+#climbArea {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.step {
+    position: absolute;
+    width: 62%;
+    height: 42px;
+    left: 19%;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background: linear-gradient(180deg, #344c77, #1c2a49);
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    transition: .45s ease;
+}
+
+.step-1 { bottom: 8%; }
+.step-2 { bottom: 18%; }
+.step-3 { bottom: 28%; }
+.step-4 { bottom: 38%; }
+.step-5 { bottom: 48%; }
+.step-6 { bottom: 58%; }
+.step-7 { bottom: 68%; }
+.step-8 { bottom: 78%; }
+
+.step.active {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(255,215,80,.65);
+}
+
+#player {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    transform: translateX(-50%);
+    font-size: 46px;
+    z-index: 10;
+    transition: bottom .7s cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,.4));
+}
+
+.controls {
+    padding: 14px 18px 22px;
+}
+
+.current {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 4px;
+}
+
+.current span {
+    opacity: .7;
+}
+
+.current strong {
+    font-size: 20px;
+}
+
+button {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 9px;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+}
+
+.start {
+    background: linear-gradient(135deg, #2878ff, #6c45ff);
+}
+
+.collect {
+    background: linear-gradient(135deg, #00a86b, #16c784);
+}
+
+button:disabled {
+    opacity: .18;
+}
+
+@media (max-height: 700px) {
+    .topbar {
+        padding: 10px 14px;
+    }
+
+    .controls {
+        padding-bottom: 10px;
+    }
+
+    .step {
+        height: 34px;
+    }
+
+    #player {
+        font-size: 38px;
+    }
+}
+
+.next {
+    background: linear-gradient(135deg, #ff8a00, #ff3d00);
+}
+
+.character {
+    position: relative;
+    width: 58px;
+    height: 92px;
+    margin: auto;
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,.45));
+}
+
+.character-head {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    left: 12px;
+    top: 0;
+    border-radius: 50%;
+    background: #f2c7a5;
+    border: 3px solid #151b2e;
+}
+
+.character-body {
+    position: absolute;
+    width: 38px;
+    height: 42px;
+    left: 10px;
+    top: 32px;
+    border-radius: 14px 14px 8px 8px;
+    background: linear-gradient(180deg, #4d8cff, #263b9f);
+}
+
+.character-leg {
+    position: absolute;
+    width: 12px;
+    height: 28px;
+    top: 70px;
+    border-radius: 8px;
+    background: #202943;
+}
+
+.character-leg.left {
+    left: 14px;
+    transform: rotate(8deg);
+}
+
+.character-leg.right {
+    right: 14px;
+    transform: rotate(-8deg);
+}
+
+#player {
+    transition:
+        bottom .65s cubic-bezier(.2,.8,.2,1),
+        transform .25s ease;
+}
+
+#player.climbing {
+    transform: translateX(-50%) translateY(-8px);
+}
+
+#player {
+    width: 90px;
+    height: 120px;
+    z-index: 20;
+}
+
+.character-image {
+    display: block;
+    width: 90px;
+    height: 120px;
+    object-fit: contain;
+    object-position: center bottom;
+    border: 0;
+    border-radius: 14px;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,.45));
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* تصویر مخفی بازی که با بالا رفتن آشکار می‌شود */
+#gameReveal {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#gameReveal img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+#gameReveal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 20, 0.55);
+    transition: opacity 0.8s ease;
+}
+
+#climbArea.reveal-1 #gameReveal::after {
+    opacity: 0.90;
+}
+
+#climbArea.reveal-2 #gameReveal::after {
+    opacity: 0.75;
+}
+
+#climbArea.reveal-3 #gameReveal::after {
+    opacity: 0.60;
+}
+
+#climbArea.reveal-4 #gameReveal::after {
+    opacity: 0.45;
+}
+
+#climbArea.reveal-5 #gameReveal::after {
+    opacity: 0.25;
+}
+
+#climbArea.reveal-6 #gameReveal::after {
+    opacity: 0.10;
+}
+
+#climbArea.reveal-final #gameReveal::after {
+    opacity: 0;
+}
+
+#world {
+    z-index: 5;
+}
+
+#nextButton,
+#collectButton {
+    position: relative;
+    z-index: 50;
+}
+
+/* --- GAME LAYER ORDER --- */
+
+#climbArea {
+    position: relative;
+    overflow: hidden;
+}
+
+#gameReveal {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#gameReveal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#player {
+    position: absolute;
+    z-index: 20;
+}
+
+.step {
+    position: absolute;
+    z-index: 10;
+}
+
+.controls {
+    position: relative;
+    z-index: 50;
+}
+
+#nextButton,
+#collectButton,
+#startButton {
+    position: relative;
+    z-index: 60;
+}
+
+
+#climbArea .step,
+#player {
+    transition:
+        bottom 0.55s ease,
+        transform 0.55s ease;
+}
+
+#player {
+    transition:
+        bottom 0.55s ease,
+        transform 0.55s ease;
+}
+
+
+/* FINAL REVEAL TEST */
+#climbArea.reveal-final #gameReveal img {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#climbArea.reveal-final #gameReveal::after {
+    display: none !important;
+}
+
+
+/* --- TRANSPARENT GAME CONTROLS --- */
+
+.controls {
+    background: rgba(8, 12, 28, 0.35) !important;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.controls button {
+    background: rgba(15, 20, 40, 0.55) !important;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+.controls .start,
+.controls .next,
+.controls .collect {
+    color: #fff;
+}
