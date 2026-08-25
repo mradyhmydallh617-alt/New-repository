@@ -1,0 +1,232 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: sans-serif;
+    background:
+        radial-gradient(circle at top, #26345c, #080b18 70%);
+    color: white;
+}
+
+.game {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px;
+    background: rgba(5, 8, 20, .65);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.topbar div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.topbar small {
+    opacity: .65;
+}
+
+.topbar strong {
+    font-size: 17px;
+}
+
+.arena {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.stage {
+    width: 250px;
+    height: 250px;
+    border-radius: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,.08);
+    border: 2px solid rgba(255,255,255,.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+#rewardIcon {
+    font-size: 90px;
+    transition: transform .35s ease;
+}
+
+#rewardText {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.result {
+    margin-top: 25px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.result small {
+    font-size: 16px;
+    opacity: .7;
+}
+
+.controls {
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    flex: 1;
+    min-height: 62px;
+    border: 0;
+    border-radius: 18px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.next {
+    background: linear-gradient(135deg, #ff9d00, #ff3d00);
+}
+
+.collect {
+    background: linear-gradient(135deg, #00c853, #087f23);
+}
+
+button:disabled {
+    opacity: .35;
+}
+
+.pop {
+    animation: pop .45s ease;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(.5) rotate(-8deg);
+        opacity: .2;
+    }
+
+    60% {
+        transform: scale(1.25) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ===== V2 REWARD ANIMATION ===== */
+
+.stage {
+    position: relative;
+    overflow: hidden;
+}
+
+.stage::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background:
+        radial-gradient(circle, rgba(255,190,50,.16), transparent 55%);
+    animation: glow 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+#rewardIcon {
+    position: relative;
+    z-index: 2;
+    text-shadow:
+        0 8px 25px rgba(0,0,0,.45);
+}
+
+#rewardText {
+    position: relative;
+    z-index: 2;
+}
+
+.reward-win {
+    animation: rewardWin .65s cubic-bezier(.2,1.5,.4,1);
+}
+
+.reward-value {
+    animation: valuePop .45s ease;
+}
+
+@keyframes rewardWin {
+    0% {
+        transform: scale(.35) rotate(-15deg);
+        opacity: 0;
+    }
+
+    55% {
+        transform: scale(1.35) rotate(8deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes valuePop {
+    0% {
+        transform: scale(.7);
+        opacity: .3;
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        transform: scale(.9);
+        opacity: .45;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: .9;
+    }
+}
+
+.collect:not(:disabled) {
+    animation: collectPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes collectPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
