@@ -57,14 +57,26 @@ const rewards = [
 
 function updateUI() {
     balanceEl.textContent = `${balance} SAMIR`;
-    balanceReport.textContent = `${balance} SAMIR`;
 
-    roundCostReport.textContent = `${ROUND_COST} SAMIR`;
-    roundRewardReport.textContent = `${lastReward} SAMIR`;
-    pendingRewardReport.textContent = `${totalReward} SAMIR`;
+    if (balanceReport) {
+        balanceReport.textContent = `${balance} SAMIR`;
+    }
 
-    rewardAmount.textContent = totalReward;
-    multiplierEl.textContent = `x${multiplier.toFixed(2)}`;
+    if (roundCostReport) {
+        roundCostReport.textContent = `${ROUND_COST} SAMIR`;
+    }
+
+    if (pendingRewardReport) {
+        pendingRewardReport.textContent = `${totalReward} SAMIR`;
+    }
+
+    if (rewardAmount) {
+        rewardAmount.textContent = totalReward;
+    }
+
+    if (multiplierEl) {
+        multiplierEl.textContent = `x${multiplier.toFixed(2)}`;
+    }
 }
 
 function randomReward() {
@@ -83,39 +95,45 @@ function randomReward() {
 }
 
 function animate(element) {
-    element.classList.remove("pop", "reward-win", "reward-value");
+    if (!element) return;
+
+    element.classList.remove("animate");
 
     void element.offsetWidth;
 
-    element.classList.add("pop");
+    element.classList.add("animate");
 }
 
 function resetGame() {
+    playing = false;
     totalReward = 0;
     lastReward = 0;
     multiplier = 1;
-    playing = false;
 
     rewardIcon.textContent = "🎁";
     rewardText.textContent = "برای شروع آماده‌ای؟";
     rewardAmount.textContent = "0";
 
-    statusText.textContent = "برای شروع NEXT را بزن";
+    if (roundRewardReport) {
+        roundRewardReport.textContent = "0 SAMIR";
+    }
+
+    if (statusText) {
+        statusText.textContent = "برای شروع NEXT را بزن";
+    }
 
     nextButton.disabled = false;
     collectButton.disabled = true;
 
     updateUI();
+
     animate(rewardIcon);
 }
 
 function gameOver() {
     playing = false;
 
-    /*
-      جایزه‌ای که COLLECT نشده بود می‌سوزد.
-      موجودی اصلی دست‌نخورده می‌ماند.
-    */
+    // تمام جایزه‌هایی که COLLECT نشده‌اند می‌سوزند.
     totalReward = 0;
     lastReward = 0;
 
@@ -123,13 +141,20 @@ function gameOver() {
     rewardText.textContent = "بازی تمام شد";
     rewardAmount.textContent = "0";
 
-    statusText.textContent =
-        "❌ جایزه برداشت‌نشده سوخت — شروع دوباره...";
+    if (roundRewardReport) {
+        roundRewardReport.textContent = "0 SAMIR";
+    }
+
+    if (statusText) {
+        statusText.textContent =
+            "❌ جایزه برداشت‌نشده از دست رفت";
+    }
 
     nextButton.disabled = true;
     collectButton.disabled = true;
 
     updateUI();
+
     animate(rewardIcon);
 
     setTimeout(() => {
@@ -138,20 +163,19 @@ function gameOver() {
 }
 
 function playRound() {
-    if (playing) return;
+    // اگر همین الان چرخش در حال اجراست، کلیک اضافی نادیده گرفته شود.
+    if (playing) {
+        return;
+    }
 
-    /*
-      اگر موجودی برای پرداخت هزینه یک دور کافی نباشد،
-      بازی تمام می‌شود.
-    */
+    // اگر موجودی برای یک دور دیگر کافی نیست،
+    // جایزه‌های برداشت‌نشده می‌سوزند.
     if (balance < ROUND_COST) {
         gameOver();
         return;
     }
 
-    /*
-      هزینه هر NEXT فوراً از موجودی اصلی کم می‌شود.
-    */
+    // هزینه همین دور از موجودی اصلی کم می‌شود.
     balance -= ROUND_COST;
 
     playing = true;
@@ -167,10 +191,14 @@ function playRound() {
     rewardText.textContent =
         `در حال چرخش... -${ROUND_COST} SAMIR`;
 
-    rewardAmount.textContent = totalReward;
+    if (roundRewardReport) {
+        roundRewardReport.textContent = "در حال چرخش...";
+    }
 
-    statusText.textContent =
-        `🎰 هزینه این دور: ${ROUND_COST} SAMIR`;
+    if (statusText) {
+        statusText.textContent =
+            `🎰 هزینه این دور: ${ROUND_COST} SAMIR`;
+    }
 
     let spins = 0;
 
@@ -193,28 +221,36 @@ function playRound() {
 function showResult() {
     const item = randomReward();
 
-    /*
-      جایزه جدید به جایزه‌های برداشت‌نشده اضافه می‌شود.
-      تا وقتی COLLECT نزده‌ای، همه این مقدار در ریسک است.
-    */
+    // جایزه این دور به جایزه‌های برداشت‌نشده اضافه می‌شود.
     lastReward = item.reward;
     totalReward += item.reward;
 
     multiplier += item.reward / 100;
 
     rewardIcon.textContent = item.icon;
+
     rewardText.textContent =
         `${item.name}  +${item.reward} SAMIR`;
 
     rewardAmount.textContent = totalReward;
 
-    statusText.textContent =
-        `🎉 ${item.name} — +${item.reward} SAMIR`;
+    if (roundRewardReport) {
+        roundRewardReport.textContent =
+            `+${item.reward} SAMIR`;
+    }
+
+    if (statusText) {
+        statusText.textContent =
+            `🎉 ${item.name} — +${item.reward} SAMIR`;
+    }
 
     playing = false;
 
+    // بعد از پایان چرخش دوباره می‌توان NEXT زد.
     nextButton.disabled = false;
-    collectButton.disabled = false;
+
+    // تا وقتی جایزه‌ای برای برداشت وجود دارد، COLLECT فعال است.
+    collectButton.disabled = totalReward <= 0;
 
     updateUI();
 
@@ -223,25 +259,37 @@ function showResult() {
 }
 
 function collect() {
-    if (playing || totalReward <= 0) return;
+    if (playing) {
+        return;
+    }
 
-    /*
-      فقط COLLECT جایزه را از حالت ریسک خارج می‌کند
-      و وارد موجودی اصلی می‌کند.
-    */
-    balance += totalReward;
+    if (totalReward <= 0) {
+        return;
+    }
 
     const collected = totalReward;
 
+    // کل جایزه وارد موجودی اصلی می‌شود.
+    balance += collected;
+
+    // جایزه برداشت‌شده دیگر در ریسک نیست.
     totalReward = 0;
     lastReward = 0;
+    multiplier = 1;
 
     rewardIcon.textContent = "💰";
     rewardText.textContent = "جایزه دریافت شد";
     rewardAmount.textContent = "0";
 
-    statusText.textContent =
-        `💰 ${collected} SAMIR به موجودی اضافه شد`;
+    if (roundRewardReport) {
+        roundRewardReport.textContent =
+            `+${collected} SAMIR`;
+    }
+
+    if (statusText) {
+        statusText.textContent =
+            `💰 ${collected} SAMIR به موجودی اضافه شد`;
+    }
 
     collectButton.disabled = true;
     nextButton.disabled = false;
