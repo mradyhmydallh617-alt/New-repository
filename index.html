@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMIR CLIMB V2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="game">
+
+    <header class="topbar">
+        <div>
+            <small>موجودی</small>
+            <strong id="balance">1000 SAMIR</strong>
+        </div>
+
+        <div>
+            <small>ضریب</small>
+            <strong id="multiplier">x1</strong>
+        </div>
+    </header>
+
+    <main class="arena">
+
+        <div class="stage">
+            <div id="rewardIcon">🎁</div>
+            <div id="rewardText">برای شروع آماده‌ای؟</div>
+        </div>
+
+        <div class="result">
+            <span id="rewardAmount">0</span>
+            <small>SAMIR</small>
+        </div>
+
+    </main>
+
+    <section class="controls">
+
+        <button id="nextButton" class="next">
+            🎯 NEXT
+        </button>
+
+        <button id="collectButton" class="collect" disabled>
+            💰 COLLECT
+        </button>
+
+    </section>
+
+</div>
+
+<script src="game.js"></script>
+
+</body>
+</html>
