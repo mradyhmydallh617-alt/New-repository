@@ -1,46 +1,68 @@
 const balanceEl = document.getElementById("balance");
-const multiplierEl = document.getElementById("multiplier");
-const rewardIcon = document.getElementById("rewardIcon");
-const rewardText = document.getElementById("rewardText");
-const rewardAmount = document.getElementById("rewardAmount");
+const rewardTotalEl = document.getElementById("rewardTotal");
+
+const resultIcon = document.getElementById("resultIcon");
+const resultName = document.getElementById("resultName");
+const resultValue = document.getElementById("resultValue");
+
+const statusText = document.getElementById("statusText");
 
 const nextButton = document.getElementById("nextButton");
 const collectButton = document.getElementById("collectButton");
 
 let balance = 1000;
 let totalReward = 0;
-let multiplier = 1;
+let playing = false;
+
+/*
+    مجموع احتمال‌ها = 100٪
+
+    🍌 موز              10٪
+    👩‍🦰🍌 دختر + موز    25٪
+    🟡 معمولی           20٪
+    ⭐ ستاره             30٪
+    💎 الماس             15٪
+*/
 
 const rewards = [
     {
         icon: "🍌",
-        text: "موز",
+        name: "موز طلایی",
         chance: 10,
-        reward: 10
+        reward: 10,
+        text: "+10 SAMIR"
     },
-    {
-        icon: "🟡",
-        text: "آیتم ویژه",
-        chance: 15,
-        reward: 5
-    },
+
     {
         icon: "👩‍🦰🍌",
-        text: "جایزه ویژه",
+        name: "جایزه ویژه",
         chance: 25,
-        reward: 25
+        reward: 5,
+        text: "x0.5"
     },
+
+    {
+        icon: "🟡",
+        name: "آیتم معمولی",
+        chance: 20,
+        reward: 2,
+        text: "+2 SAMIR"
+    },
+
     {
         icon: "⭐",
-        text: "ستاره",
+        name: "ستاره شانس",
         chance: 30,
-        reward: 15
+        reward: 15,
+        text: "+15 SAMIR"
     },
+
     {
         icon: "💎",
-        text: "الماس نادر",
-        chance: 20,
-        reward: 30
+        name: "الماس نادر",
+        chance: 15,
+        reward: 30,
+        text: "+30 SAMIR"
     }
 ];
 
@@ -54,46 +76,92 @@ function randomReward() {
 
         total += item.chance;
 
-        if (roll <= total) {
+        if (roll < total) {
             return item;
         }
     }
 
-    return rewards[0];
+    return rewards[rewards.length - 1];
 }
 
-function nextRound() {
+function resetAnimation(element) {
+
+    element.classList.remove("animate");
+
+    void element.offsetWidth;
+
+    element.classList.add("animate");
+}
+
+function playRound() {
+
+    if (playing) return;
+
+    playing = true;
+
+    nextButton.disabled = true;
+
+    collectButton.disabled = true;
+
+    statusText.textContent = "در حال چرخش...";
+
+    resultName.textContent = "شانس خود را امتحان کن";
+    resultValue.textContent = "•••";
+
+    resultIcon.classList.remove("animate");
+
+    let spins = 0;
+
+    const spinTimer = setInterval(() => {
+
+        const preview =
+            rewards[Math.floor(Math.random() * rewards.length)];
+
+        resultIcon.textContent = preview.icon;
+
+        spins++;
+
+        if (spins >= 10) {
+
+            clearInterval(spinTimer);
+
+            setTimeout(showResult, 250);
+        }
+
+    }, 90);
+}
+
+function showResult() {
 
     const item = randomReward();
 
     totalReward += item.reward;
 
-    multiplier += item.reward / 100;
+    resultIcon.textContent = item.icon;
 
-    rewardIcon.classList.remove("pop", "reward-win");
-    rewardAmount.classList.remove("reward-value");
+    resultName.textContent = item.name;
 
-    void rewardIcon.offsetWidth;
-    void rewardAmount.offsetWidth;
+    resultValue.textContent = item.text;
 
-    rewardIcon.textContent = item.icon;
+    rewardTotalEl.textContent = totalReward;
 
-    rewardIcon.classList.add("pop", "reward-win");
-    rewardAmount.classList.add("reward-value");
+    statusText.textContent =
+        `🎉 ${item.name} — ${item.chance}%`;
 
-    rewardText.textContent =
-        `${item.text}  +${item.reward}%`;
+    resetAnimation(resultIcon);
 
-    rewardAmount.textContent =
-        totalReward;
-
-    multiplierEl.textContent =
-        `x${multiplier.toFixed(2)}`;
+    resetAnimation(resultValue);
 
     collectButton.disabled = false;
+
+    playing = false;
+
+    nextButton.disabled = false;
 }
 
 function collect() {
+
+    if (totalReward <= 0) return;
 
     balance += totalReward;
 
@@ -102,14 +170,21 @@ function collect() {
 
     totalReward = 0;
 
-    rewardAmount.textContent = "0";
+    rewardTotalEl.textContent = "0";
 
-    rewardText.textContent =
-        "جایزه دریافت شد";
+    resultIcon.textContent = "💰";
+
+    resultName.textContent = "جایزه دریافت شد";
+
+    resultValue.textContent = "آماده بازی بعدی";
+
+    statusText.textContent = "موجودی افزایش یافت";
 
     collectButton.disabled = true;
+
+    resetAnimation(resultIcon);
 }
 
-nextButton.addEventListener("click", nextRound);
+nextButton.addEventListener("click", playRound);
 
 collectButton.addEventListener("click", collect);
