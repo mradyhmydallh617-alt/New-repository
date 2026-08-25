@@ -1,8 +1,14 @@
 const balanceEl = document.getElementById("balance");
-const rewardTotalEl = document.getElementById("rewardTotal");
-const resultIcon = document.getElementById("resultIcon");
-const resultName = document.getElementById("resultName");
-const resultValue = document.getElementById("resultValue");
+const multiplierEl = document.getElementById("multiplier");
+
+const rewardIcon = document.getElementById("rewardIcon");
+const rewardText = document.getElementById("rewardText");
+const rewardAmount = document.getElementById("rewardAmount");
+
+const roundCostReport = document.getElementById("roundCostReport");
+const roundRewardReport = document.getElementById("roundRewardReport");
+const pendingRewardReport = document.getElementById("pendingRewardReport");
+const balanceReport = document.getElementById("balanceReport");
 const statusText = document.getElementById("statusText");
 
 const nextButton = document.getElementById("nextButton");
@@ -12,6 +18,8 @@ const ROUND_COST = 10;
 
 let balance = 1000;
 let totalReward = 0;
+let lastReward = 0;
+let multiplier = 1;
 let playing = false;
 
 const rewards = [
@@ -19,41 +27,44 @@ const rewards = [
         icon: "🍌",
         name: "موز طلایی",
         chance: 10,
-        reward: 10,
-        text: "+10 SAMIR"
+        reward: 10
     },
     {
         icon: "👩‍🦰🍌",
         name: "جایزه ویژه",
         chance: 25,
-        reward: 5,
-        text: "+5 SAMIR"
+        reward: 5
     },
     {
         icon: "🟡",
         name: "آیتم معمولی",
         chance: 20,
-        reward: 2,
-        text: "+2 SAMIR"
+        reward: 2
     },
     {
         icon: "⭐",
         name: "ستاره شانس",
         chance: 30,
-        reward: 15,
-        text: "+15 SAMIR"
+        reward: 15
     },
     {
         icon: "💎",
         name: "الماس نادر",
         chance: 15,
-        reward: 30,
-        text: "+30 SAMIR"
+        reward: 30
     }
 ];
 
-function updateBalance() {
+function updateUI() {
     balanceEl.textContent = `${balance} SAMIR`;
+    balanceReport.textContent = `${balance} SAMIR`;
+
+    roundCostReport.textContent = `${ROUND_COST} SAMIR`;
+    roundRewardReport.textContent = `${lastReward} SAMIR`;
+    pendingRewardReport.textContent = `${totalReward} SAMIR`;
+
+    rewardAmount.textContent = totalReward;
+    multiplierEl.textContent = `x${multiplier.toFixed(2)}`;
 }
 
 function randomReward() {
@@ -71,48 +82,55 @@ function randomReward() {
     return rewards[rewards.length - 1];
 }
 
-function resetAnimation(element) {
-    element.classList.remove("animate");
+function animate(element) {
+    element.classList.remove("pop", "reward-win", "reward-value");
+
     void element.offsetWidth;
-    element.classList.add("animate");
+
+    element.classList.add("pop");
 }
 
 function resetGame() {
-    // موجودی اصلی حفظ می‌شود
-    // فقط جایزه جمع‌شده پاک می‌شود
     totalReward = 0;
+    lastReward = 0;
+    multiplier = 1;
     playing = false;
 
-    updateBalance();
+    rewardIcon.textContent = "🎁";
+    rewardText.textContent = "برای شروع آماده‌ای؟";
+    rewardAmount.textContent = "0";
 
-    rewardTotalEl.textContent = "0";
-    resultIcon.textContent = "🎁";
-    resultName.textContent = "شانس خود را امتحان کن";
-    resultValue.textContent = "آماده بازی";
     statusText.textContent = "برای شروع NEXT را بزن";
 
-    collectButton.disabled = true;
     nextButton.disabled = false;
+    collectButton.disabled = true;
 
-    resetAnimation(resultIcon);
+    updateUI();
+    animate(rewardIcon);
 }
 
 function gameOver() {
     playing = false;
 
-    // جایزه‌ای که COLLECT نشده می‌سوزد
+    /*
+      جایزه‌ای که COLLECT نشده بود می‌سوزد.
+      موجودی اصلی دست‌نخورده می‌ماند.
+    */
     totalReward = 0;
-    rewardTotalEl.textContent = "0";
+    lastReward = 0;
 
-    resultIcon.textContent = "❌";
-    resultName.textContent = "بازی تمام شد";
-    resultValue.textContent = "جایزه از دست رفت";
-    statusText.textContent = "شروع دوباره...";
+    rewardIcon.textContent = "❌";
+    rewardText.textContent = "بازی تمام شد";
+    rewardAmount.textContent = "0";
 
-    collectButton.disabled = true;
+    statusText.textContent =
+        "❌ جایزه برداشت‌نشده سوخت — شروع دوباره...";
+
     nextButton.disabled = true;
+    collectButton.disabled = true;
 
-    resetAnimation(resultIcon);
+    updateUI();
+    animate(rewardIcon);
 
     setTimeout(() => {
         resetGame();
@@ -122,28 +140,37 @@ function gameOver() {
 function playRound() {
     if (playing) return;
 
-    // هر NEXT هزینه دارد
+    /*
+      اگر موجودی برای پرداخت هزینه یک دور کافی نباشد،
+      بازی تمام می‌شود.
+    */
     if (balance < ROUND_COST) {
         gameOver();
         return;
     }
 
-    // کسر هزینه از موجودی اصلی
+    /*
+      هزینه هر NEXT فوراً از موجودی اصلی کم می‌شود.
+    */
     balance -= ROUND_COST;
-    updateBalance();
 
     playing = true;
 
     nextButton.disabled = true;
     collectButton.disabled = true;
 
+    lastReward = 0;
+
+    updateUI();
+
+    rewardIcon.textContent = "🎰";
+    rewardText.textContent =
+        `در حال چرخش... -${ROUND_COST} SAMIR`;
+
+    rewardAmount.textContent = totalReward;
+
     statusText.textContent =
-        `🎰 در حال چرخش... (-${ROUND_COST} SAMIR)`;
-
-    resultName.textContent = "شانس خود را امتحان کن";
-    resultValue.textContent = "•••";
-
-    resultIcon.classList.remove("animate");
+        `🎰 هزینه این دور: ${ROUND_COST} SAMIR`;
 
     let spins = 0;
 
@@ -151,7 +178,7 @@ function playRound() {
         const preview =
             rewards[Math.floor(Math.random() * rewards.length)];
 
-        resultIcon.textContent = preview.icon;
+        rewardIcon.textContent = preview.icon;
 
         spins++;
 
@@ -166,46 +193,62 @@ function playRound() {
 function showResult() {
     const item = randomReward();
 
+    /*
+      جایزه جدید به جایزه‌های برداشت‌نشده اضافه می‌شود.
+      تا وقتی COLLECT نزده‌ای، همه این مقدار در ریسک است.
+    */
+    lastReward = item.reward;
     totalReward += item.reward;
 
-    resultIcon.textContent = item.icon;
-    resultName.textContent = item.name;
-    resultValue.textContent = item.text;
+    multiplier += item.reward / 100;
 
-    rewardTotalEl.textContent = totalReward;
+    rewardIcon.textContent = item.icon;
+    rewardText.textContent =
+        `${item.name}  +${item.reward} SAMIR`;
+
+    rewardAmount.textContent = totalReward;
 
     statusText.textContent =
-        `🎉 ${item.name} — ${item.chance}%`;
-
-    resetAnimation(resultIcon);
-    resetAnimation(resultValue);
-
-    collectButton.disabled = false;
-    nextButton.disabled = false;
+        `🎉 ${item.name} — +${item.reward} SAMIR`;
 
     playing = false;
+
+    nextButton.disabled = false;
+    collectButton.disabled = false;
+
+    updateUI();
+
+    animate(rewardIcon);
+    animate(rewardAmount);
 }
 
 function collect() {
-    if (totalReward <= 0) return;
+    if (playing || totalReward <= 0) return;
 
-    // فقط هنگام COLLECT جایزه وارد موجودی اصلی می‌شود
+    /*
+      فقط COLLECT جایزه را از حالت ریسک خارج می‌کند
+      و وارد موجودی اصلی می‌کند.
+    */
     balance += totalReward;
 
+    const collected = totalReward;
+
     totalReward = 0;
+    lastReward = 0;
 
-    updateBalance();
+    rewardIcon.textContent = "💰";
+    rewardText.textContent = "جایزه دریافت شد";
+    rewardAmount.textContent = "0";
 
-    rewardTotalEl.textContent = "0";
-
-    resultIcon.textContent = "💰";
-    resultName.textContent = "جایزه دریافت شد";
-    resultValue.textContent = "آماده بازی بعدی";
-    statusText.textContent = "موجودی افزایش یافت";
+    statusText.textContent =
+        `💰 ${collected} SAMIR به موجودی اضافه شد`;
 
     collectButton.disabled = true;
+    nextButton.disabled = false;
 
-    resetAnimation(resultIcon);
+    updateUI();
+
+    animate(rewardIcon);
 }
 
 nextButton.addEventListener("click", playRound);
