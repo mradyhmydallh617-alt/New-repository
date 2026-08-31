@@ -1,0 +1,2527 @@
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body{
+  margin:0;
+  min-height:100%;
+  background:#07030c;
+}
+
+body{
+  color:#fff;
+  font-family:Arial,Tahoma,sans-serif;
+  overflow-x:hidden;
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+}
+
+.app{
+  width:min(100%,480px);
+  margin:auto;
+  padding:7px;
+
+  background:
+    radial-gradient(
+      circle at 50% 25%,
+      #3b1050 0,
+      #16061f 42%,
+      #07030b 82%
+    );
+
+  min-height:100vh;
+}
+
+/* ==========================================
+   TOP
+========================================== */
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 7px;
+}
+
+.brand{
+  display:flex;
+  flex-direction:column;
+  line-height:1;
+}
+
+.brand b{
+  font-size:21px;
+  letter-spacing:3px;
+  color:#ffc72c;
+}
+
+.brand span{
+  color:#fff;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+
+.balance{
+  text-align:center;
+  border:1px solid #8d5b18;
+  border-radius:9px;
+  padding:5px 11px;
+  background:#08070a;
+}
+
+.balance small{
+  display:block;
+  color:#aaa;
+  font-size:7px;
+}
+
+.balance strong{
+  display:block;
+  color:#ffd34d;
+  font-size:17px;
+}
+
+.balance em{
+  color:#888;
+  font-style:normal;
+  font-size:7px;
+}
+
+/* ==========================================
+   STATS
+========================================== */
+
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+  margin:3px 0 6px;
+}
+
+.stat{
+  background:#09080b;
+  border:1px solid #39251a;
+  border-radius:8px;
+  padding:6px;
+  text-align:center;
+}
+
+.stat small{
+  display:block;
+  color:#888;
+  font-size:7px;
+}
+
+.stat b{
+  display:block;
+  font-size:15px;
+  color:#fff;
+  margin-top:2px;
+}
+
+.stat span{
+  color:#ffd34d;
+}
+
+/* ==========================================
+   GAME
+========================================== */
+
+.game{
+  position:relative;
+  height:485px;
+  overflow:hidden;
+
+  border-radius:16px;
+  border:2px solid #7c3f92;
+
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255,0,230,.25),
+      transparent 29%
+    ),
+    linear-gradient(
+      90deg,
+      #17051e,
+      #360642 50%,
+      #17051e
+    );
+
+  box-shadow:
+    0 0 30px rgba(236,0,255,.22);
+}
+
+/* ==========================================
+   MULTIPLIER
+========================================== */
+
+.multiplier{
+  position:absolute;
+  top:7px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:30;
+}
+
+.multiplier span{
+  display:block;
+  min-width:150px;
+  text-align:center;
+  padding:6px 20px;
+
+  font-size:22px;
+  font-weight:900;
+
+  color:#571600;
+
+  background:
+    linear-gradient(
+      #fff45a,
+      #ffb900,
+      #ffe52e
+    );
+
+  border:3px solid #ff38d8;
+  border-radius:10px;
+
+  box-shadow:
+    0 0 18px #ff16e0;
+}
+
+/* ==========================================
+   CASINO DECOR
+========================================== */
+
+.casinoDecor{
+  position:absolute;
+  z-index:2;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  opacity:.65;
+
+  font-size:24px;
+
+  text-shadow:
+    0 0 10px #ff22e8;
+}
+
+.casinoDecor span{
+  font-size:6px;
+  color:#ffd34d;
+  margin-top:2px;
+}
+
+.leftDecor{
+  left:5px;
+  top:72px;
+}
+
+.rightDecor{
+  right:5px;
+  top:72px;
+}
+
+/* ==========================================
+   LADDER VIEW
+========================================== */
+
+.ladderWindow{
+  position:absolute;
+
+  top:53px;
+  left:15%;
+
+  width:70%;
+  height:345px;
+
+  overflow:hidden;
+
+  z-index:5;
+
+  border-radius:12px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.22),
+      transparent,
+      rgba(0,0,0,.22)
+    );
+}
+
+.ladder{
+  position:absolute;
+
+  left:0;
+  right:0;
+
+  bottom:0;
+
+  display:flex;
+  flex-direction:column-reverse;
+
+  gap:3px;
+
+  transform:translateY(0);
+
+  transition:
+    transform .38s
+    cubic-bezier(.2,.75,.15,1);
+
+  will-change:transform;
+}
+
+/* ==========================================
+   SMALL LADDER STEPS
+========================================== */
+
+.step{
+  height:21px;
+  min-height:21px;
+  flex:0 0 21px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1px solid #d22bc8;
+  border-radius:6px;
+
+  background:
+    linear-gradient(
+      #55125b,
+      #27082e
+    );
+
+  color:#fff;
+
+  font-size:9px;
+  font-weight:900;
+
+  text-shadow:
+    0 1px 3px #000;
+
+  box-shadow:
+    inset 0 0 7px
+    rgba(255,0,255,.25);
+}
+
+.step.active{
+  background:
+    linear-gradient(
+      #ffbd27,
+      #ff6c00,
+      #ffb500
+    );
+
+  border-color:#ffe45b;
+
+  color:#4a1600;
+
+  box-shadow:
+    0 0 14px #ffb000;
+
+  transform:scale(1.02);
+}
+
+/* ==========================================
+   MYSTERY IMAGE
+========================================== */
+
+.mysteryImage{
+  position:relative;
+
+  width:94%;
+  height:260px;
+
+  flex:0 0 260px;
+
+  margin:12px auto 0;
+
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+
+  overflow:hidden;
+
+  opacity:0;
+
+  clip-path:
+    inset(100% 0 0 0);
+
+  transition:
+    opacity .6s ease,
+    clip-path .8s ease;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255,0,220,.22),
+      transparent 70%
+    );
+
+  border-radius:16px;
+
+  box-shadow:
+    0 0 30px
+    rgba(255,0,220,.25);
+}
+
+.mysteryImage img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  display:block;
+
+  border-radius:14px;
+
+  filter:
+    brightness(.9)
+    contrast(1.05);
+
+  user-select:none;
+  pointer-events:none;
+}
+
+.mysteryImage.mystery-revealed{
+  opacity:1;
+  clip-path:inset(0 0 0 0);
+}
+
+/* ==========================================
+   PLAYER
+========================================== */
+
+.player{
+  position:absolute;
+
+  z-index:20;
+
+  left:50%;
+
+  bottom:84px;
+
+  transform:translateX(-50%);
+
+  width:43px;
+  height:43px;
+
+  border-radius:50%;
+
+  display:grid;
+  place-items:center;
+
+  font-size:21px;
+
+  color:#fff;
+
+  background:
+    radial-gradient(
+      circle,
+      #ffe866,
+      #ff9700 65%,
+      #9b3600
+    );
+
+  border:3px solid #ffe34b;
+
+  box-shadow:
+    0 0 22px #ffad00;
+
+  transition:
+    bottom .38s
+    cubic-bezier(.2,.75,.15,1);
+
+  pointer-events:none;
+}
+
+/* ==========================================
+   REWARD
+========================================== */
+
+.rewardPanel{
+  position:absolute;
+
+  left:50%;
+  bottom:37px;
+
+  transform:translateX(-50%);
+
+  width:58%;
+
+  padding:6px;
+
+  text-align:center;
+
+  border-radius:8px;
+
+  background:#330832;
+
+  border:2px solid #e43bda;
+
+  z-index:25;
+}
+
+.rewardPanel small{
+  display:block;
+  font-size:7px;
+  color:#aaa;
+}
+
+.rewardPanel strong{
+  color:#fff;
+  font-size:14px;
+}
+
+.collect{
+  position:absolute;
+
+  left:50%;
+  bottom:7px;
+
+  transform:translateX(-50%);
+
+  width:58%;
+  height:28px;
+
+  border-radius:13px;
+
+  border:2px solid #ff54df;
+
+  background:#05ce75;
+
+  color:#fff;
+
+  font-size:12px;
+  font-weight:900;
+
+  z-index:26;
+}
+
+.collect:disabled,
+.cashSmall:disabled{
+  opacity:.3;
+}
+
+.status{
+  position:absolute;
+
+  left:0;
+  bottom:0;
+
+  width:100%;
+
+  transform:translateY(100%);
+
+  text-align:center;
+
+  font-size:8px;
+  color:#ddd;
+}
+
+/* ==========================================
+   BONUS
+========================================== */
+
+.bonusPanel{
+  margin-top:6px;
+
+  padding:7px;
+
+  border:1px solid #6b3c75;
+  border-radius:12px;
+
+  background:#0d0712;
+}
+
+.bonusTitle{
+  text-align:center;
+
+  color:#ff62e7;
+
+  font-size:11px;
+  font-weight:900;
+
+  margin-bottom:5px;
+}
+
+.bonusRows{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:5px;
+}
+
+.bonusCard{
+  display:flex;
+  align-items:center;
+
+  gap:6px;
+
+  padding:5px;
+
+  border-radius:8px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #160b1b,
+      #29102f
+    );
+
+  border:1px solid #43204b;
+}
+
+.bonusIcon{
+  font-size:23px;
+}
+
+.bonusInfo{
+  flex:1;
+}
+
+.bonusInfo b{
+  display:block;
+
+  color:#ffd34d;
+
+  font-size:7px;
+
+  margin-bottom:4px;
+}
+
+.bonusInfo small{
+  display:block;
+
+  color:#777;
+
+  font-size:6px;
+
+  margin-top:3px;
+}
+
+.chargeCells{
+  display:grid;
+
+  grid-template-columns:
+    repeat(7,1fr);
+
+  gap:2px;
+
+  height:9px;
+}
+
+.chargeCell{
+  border-radius:2px;
+
+  border:1px solid #57335d;
+
+  background:#09060c;
+
+  box-shadow:
+    inset 0 0 3px #000;
+}
+
+.chargeCell.filled{
+  background:
+    linear-gradient(
+      #ffe94b,
+      #ff9c00
+    );
+
+  border-color:#ffe45b;
+
+  box-shadow:
+    0 0 5px #ffae00;
+}
+
+/* ==========================================
+   CONTROLS
+========================================== */
+
+.controls{
+  margin-top:6px;
+
+  padding:7px;
+
+  border:1px solid #6b3c75;
+  border-radius:12px;
+
+  background:#0d0712;
+}
+
+.wheelTitle{
+  text-align:center;
+
+  color:#ff62e7;
+
+  font-weight:900;
+  font-size:15px;
+
+  margin-bottom:5px;
+}
+
+.slotMachine{
+  position:relative;
+
+  width:86%;
+  max-width:350px;
+
+  margin:auto;
+
+  padding:7px;
+
+  border:2px solid #a55a20;
+
+  border-radius:12px;
+
+  background:
+    linear-gradient(
+      #24100b,
+      #090507
+    );
+
+  box-shadow:
+    0 0 16px
+    rgba(255,170,0,.18);
+}
+
+.slotTop{
+  display:flex;
+
+  justify-content:space-between;
+  align-items:center;
+
+  padding:2px 8px 5px;
+
+  color:#ffd34d;
+
+  font-size:9px;
+}
+
+.slotTop b{
+  font-size:17px;
+  color:#ffcf26;
+}
+
+.reelWindow{
+  position:relative;
+
+  height:70px;
+
+  overflow:hidden;
+
+  border:3px solid #d99a29;
+  border-radius:9px;
+
+  background:#050307;
+
+  box-shadow:
+    inset 0 0 20px #000,
+    0 0 10px
+    rgba(255,184,0,.25);
+}
+
+.reel{
+  position:absolute;
+
+  left:0;
+  top:0;
+
+  width:100%;
+
+  will-change:transform;
+}
+
+.reelItem{
+  height:70px;
+
+  min-height:70px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:3px;
+
+  font-size:25px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #130d16,
+      #32192d,
+      #130d16
+    );
+
+  overflow:hidden;
+}
+
+.reelItem span{
+  line-height:1;
+  display:block;
+}
+
+.reelItem b{
+  color:#ffd34d;
+
+  font-size:10px;
+
+  line-height:1.2;
+
+  display:block;
+}
+
+.reelGlow{
+  position:absolute;
+
+  inset:0;
+
+  pointer-events:none;
+
+  box-shadow:
+    inset 0 0 22px
+    rgba(255,0,190,.2);
+}
+
+.centerLine{
+  position:absolute;
+
+  left:0;
+  right:0;
+
+  top:50%;
+
+  height:2px;
+
+  background:#ffe34b;
+
+  box-shadow:
+    0 0 8px #ffb000;
+
+  opacity:.75;
+}
+
+.wheelResult{
+  text-align:center;
+
+  padding:4px;
+}
+
+.wheelResult small{
+  display:block;
+
+  color:#888;
+
+  font-size:6px;
+}
+
+.wheelResult strong{
+  font-size:12px;
+  color:#fff;
+}
+
+.spinButton{
+  width:100%;
+
+  height:38px;
+
+  border-radius:8px;
+
+  border:2px solid #ffe34b;
+
+  background:
+    linear-gradient(
+      #ffcf2c,
+      #e98500,
+      #b83c00
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 0 14px
+    rgba(255,170,0,.4);
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+}
+
+.spinButton span{
+  font-size:22px;
+}
+
+.spinButton b{
+  font-size:12px;
+}
+
+.spinButton small{
+  font-size:7px;
+}
+
+/* ==========================================
+   COSTS
+========================================== */
+
+.amountTitle{
+  text-align:center;
+
+  color:#aaa;
+
+  font-size:8px;
+  font-weight:bold;
+
+  margin:6px 0 4px;
+}
+
+.costs{
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:4px;
+}
+
+.costBtn{
+  height:27px;
+
+  border-radius:6px;
+
+  border:1px solid #633c28;
+
+  background:#120d11;
+
+  color:#aaa;
+
+  font-size:8px;
+  font-weight:bold;
+}
+
+.costBtn.active{
+  background:#ffb916;
+
+  color:#210d00;
+
+  border-color:#ffe85b;
+
+  box-shadow:
+    0 0 10px
+    rgba(255,184,0,.45);
+}
+
+.costBtn:disabled{
+  opacity:.55;
+}
+
+/* ==========================================
+   MAIN BUTTONS
+========================================== */
+
+.mainButtons{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:5px;
+
+  margin-top:5px;
+}
+
+.start,
+.cashSmall{
+  height:33px;
+
+  border-radius:8px;
+
+  font-size:10px;
+  font-weight:900;
+}
+
+.start{
+  color:#fff;
+
+  background:
+    linear-gradient(
+      #22e878,
+      #078c47
+    );
+
+  border:2px solid #20ff87;
+}
+
+.cashSmall{
+  color:#fff;
+
+  background:
+    linear-gradient(
+      #d92835,
+      #70000a
+    );
+
+  border:2px solid #ff3945;
+}
+
+/* ==========================================
+   BOTTOM
+========================================== */
+
+.bottomTools{
+  display:grid;
+
+  grid-template-columns:
+    repeat(5,1fr);
+
+  gap:6px;
+
+  margin-top:5px;
+}
+
+.bottomTools button{
+  height:31px;
+
+  border-radius:50%;
+
+  border:2px solid #8f3b86;
+
+  background:#230c28;
+
+  color:#ffb7ef;
+
+  font-size:16px;
+}
+
+.bottomTools .toolSpin{
+  background:
+    radial-gradient(
+      circle,
+      #ffd82f,
+      #ff9400
+    );
+
+  color:#fff;
+
+  border-color:#ffe95b;
+
+  box-shadow:
+    0 0 14px #ffb000;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer{
+  display:flex;
+
+  justify-content:space-between;
+
+  padding:7px 3px 2px;
+
+  color:#777;
+
+  font-size:6px;
+}
+
+footer span:first-child{
+  color:#21e879;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:380px){
+
+  .app{
+    padding:5px;
+  }
+
+  .game{
+    height:455px;
+  }
+
+  .ladderWindow{
+    left:13%;
+    width:74%;
+    height:325px;
+  }
+
+  .step{
+    height:23px;
+    min-height:23px;
+    flex-basis:23px;
+    font-size:10px;
+  }
+
+  .player{
+    width:39px;
+    height:39px;
+    font-size:19px;
+  }
+
+  .bonusCard{
+    padding:4px;
+  }
+
+  .bonusIcon{
+    font-size:19px;
+  }
+
+  .slotMachine{
+    width:92%;
+  }
+}
+
+
+/* =================================================
+   STEP CASINO STYLE
+   مهره حذف شده؛ خود پله فعال بزرگ می‌شود.
+================================================= */
+
+.player{
+  display:none !important;
+}
+
+.ladder{
+  overflow:visible !important;
+}
+
+.step{
+  position:relative;
+  z-index:1;
+  transform-origin:center center;
+  transition:
+    transform .32s ease,
+    filter .32s ease,
+    box-shadow .32s ease,
+    background .32s ease,
+    border-color .32s ease;
+
+  /* رنگ متفاوت برای هر پله */
+  background:
+    linear-gradient(
+      180deg,
+      hsl(var(--step-hue, 280) 70% 38%),
+      hsl(var(--step-hue, 280) 65% 18%)
+    ) !important;
+
+  border-color:
+    hsl(var(--step-hue, 280) 80% 62%) !important;
+}
+
+/* پله‌ای که کاربر روی آن رسیده */
+.step.active{
+  z-index:20;
+  transform:scale(1.16);
+
+  background:
+    linear-gradient(
+      180deg,
+      hsl(var(--step-hue, 45) 100% 65%),
+      hsl(var(--step-hue, 45) 100% 38%)
+    ) !important;
+
+  border-color:#fff3a1 !important;
+
+  color:#351000 !important;
+
+  box-shadow:
+    0 0 10px
+      hsl(var(--step-hue, 45) 100% 65%),
+    0 0 24px
+      hsl(var(--step-hue, 45) 100% 50%),
+    inset 0 0 12px rgba(255,255,255,.28) !important;
+
+  filter:brightness(1.12);
+}
+
+/* روی موبایل کمی جمع‌وجورتر */
+@media(max-width:380px){
+
+  .step.active{
+    transform:scale(1.10);
+  }
+
+}
+
+/* ACTIVE STEP: keep each step's own color */
+.step.active{
+  background:
+    linear-gradient(
+      180deg,
+      hsl(var(--step-hue, 280) 90% 62%),
+      hsl(var(--step-hue, 280) 75% 32%)
+    ) !important;
+
+  border-color:
+    hsl(var(--step-hue, 280) 100% 82%) !important;
+
+  color:#fff !important;
+
+  box-shadow:
+    0 0 10px hsl(var(--step-hue, 280) 100% 65%),
+    0 0 25px hsl(var(--step-hue, 280) 100% 50%),
+    inset 0 0 12px rgba(255,255,255,.28) !important;
+
+  filter:brightness(1.15);
+}
+
+/* ==========================================
+   7 COLOR CASINO LADDER
+========================================== */
+
+.step{
+  transform:scale(.94) !important;
+}
+
+/* پله فعال: کمی بزرگ‌تر، نه خیلی بزرگ */
+.step.active{
+  transform:scale(1.06) !important;
+  z-index:20;
+
+  background:
+    linear-gradient(
+      180deg,
+      hsl(var(--step-hue) 90% 62%),
+      hsl(var(--step-hue) 80% 32%)
+    ) !important;
+
+  border-color:
+    hsl(var(--step-hue) 100% 82%) !important;
+
+  color:#fff !important;
+
+  box-shadow:
+    0 0 12px hsl(var(--step-hue) 100% 60%),
+    0 0 22px hsl(var(--step-hue) 100% 45%),
+    inset 0 0 10px rgba(255,255,255,.25) !important;
+}
+
+/* ۷ رنگ ثابت و متنوع */
+.step:nth-child(7n + 1){
+  --step-hue: 0;
+}
+
+.step:nth-child(7n + 2){
+  --step-hue: 45;
+}
+
+.step:nth-child(7n + 3){
+  --step-hue: 120;
+}
+
+.step:nth-child(7n + 4){
+  --step-hue: 190;
+}
+
+.step:nth-child(7n + 5){
+  --step-hue: 220;
+}
+
+.step:nth-child(7n + 6){
+  --step-hue: 280;
+}
+
+.step:nth-child(7n + 7){
+  --step-hue: 330;
+}
+
+@media(max-width:380px){
+  .step{
+    transform:scale(.95) !important;
+  }
+
+  .step.active{
+    transform:scale(1.04) !important;
+  }
+}
+
+
+/* ==========================================
+   FINAL SIDE LADDER DESIGN
+========================================== */
+
+.ladderWindow{
+  left:18%;
+  width:64%;
+  height:345px;
+}
+
+.sideBonus{
+  position:absolute;
+  top:105px;
+  width:16%;
+  min-height:92px;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:7px 3px;
+  border:1px solid rgba(255,210,70,.55);
+  border-radius:10px;
+  background:rgba(10,7,25,.88);
+  box-shadow:0 0 12px rgba(255,190,40,.22);
+  color:#fff;
+  text-align:center;
+}
+
+.leftBonus{
+  left:1%;
+}
+
+.rightBonus{
+  right:1%;
+}
+
+.sideBonusIcon{
+  font-size:25px;
+  line-height:1;
+}
+
+.sideBonus b{
+  font-size:9px;
+  line-height:1;
+}
+
+.sideBonus small{
+  font-size:8px;
+  opacity:.8;
+}
+
+.sideBonus .chargeCells{
+  display:flex;
+  gap:2px;
+  justify-content:center;
+  flex-wrap:wrap;
+  max-width:52px;
+}
+
+.sideBonus .chargeCells span{
+  width:6px;
+  height:6px;
+  border-radius:2px;
+}
+
+.moneyDecor{
+  position:absolute;
+  z-index:18;
+  font-weight:1000;
+  font-size:25px;
+  line-height:1;
+  text-shadow:0 0 10px rgba(255,210,70,.7);
+}
+
+.moneyDollar{
+  left:7%;
+  top:215px;
+}
+
+.moneyBitcoin{
+  right:7%;
+  top:215px;
+}
+
+.moneyGold{
+  left:8%;
+  top:275px;
+  font-size:22px;
+}
+
+.multiplier{
+  transform:scale(.9);
+}
+
+.multiplier span,
+#topMultiplier{
+  font-size:26px !important;
+  line-height:1;
+}
+
+.step{
+  height:21px;
+  min-height:21px;
+  flex-basis:21px;
+  font-size:9px;
+  border-radius:4px;
+}
+
+.step.active{
+  transform:scale(1.035);
+}
+
+.slotMachine{
+  max-width:64%;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+@media(max-width:600px){
+
+  .ladderWindow{
+    left:19%;
+    width:62%;
+  }
+
+  .sideBonus{
+    width:15%;
+    min-height:82px;
+    top:110px;
+  }
+
+  .sideBonusIcon{
+    font-size:21px;
+  }
+
+  .sideBonus b{
+    font-size:8px;
+  }
+
+  .moneyDecor{
+    font-size:20px;
+  }
+
+  .slotMachine{
+    max-width:70%;
+  }
+}
+
+/* ==========================================
+   FINAL COMPACT REEL
+========================================== */
+
+.slotMachine{
+  width:58%;
+  max-width:330px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.reelWindow{
+  height:88px !important;
+  overflow:hidden;
+}
+
+.reel{
+  gap:0 !important;
+}
+
+.reelItem{
+  height:44px !important;
+  min-height:44px !important;
+  font-size:18px !important;
+}
+
+.wheelResult{
+  min-height:30px;
+  font-size:11px;
+}
+
+.wheelResult strong{
+  font-size:14px;
+}
+
+.spinButton{
+  min-height:48px;
+}
+
+.spinButton b{
+  font-size:14px;
+}
+
+.spinButton small{
+  font-size:9px;
+}
+
+@media(max-width:600px){
+  .slotMachine{
+    width:56%;
+    max-width:280px;
+  }
+
+  .reelWindow{
+    height:78px !important;
+  }
+
+  .reelItem{
+    height:39px !important;
+    min-height:39px !important;
+    font-size:16px !important;
+  }
+}
+
+/* FINAL COMPACT REEL */
+.slotMachine{
+  width:50% !important;
+  max-width:270px !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+.reelWindow{
+  height:72px !important;
+}
+
+.reelItem{
+  height:36px !important;
+  min-height:36px !important;
+  font-size:15px !important;
+}
+
+.wheelResult{
+  min-height:24px !important;
+}
+
+.spinButton{
+  min-height:42px !important;
+  padding:5px !important;
+}
+
+.spinButton b{
+  font-size:12px !important;
+}
+
+.spinButton small{
+  font-size:8px !important;
+}
+
+/* هیچ Bonus زیر چرخ نمایش داده نشود */
+.spinBonuses{
+  display:none !important;
+}
+
+@media(max-width:600px){
+  .slotMachine{
+    width:48% !important;
+    max-width:240px !important;
+  }
+
+  .reelWindow{
+    height:68px !important;
+  }
+
+  .reelItem{
+    height:34px !important;
+    min-height:34px !important;
+    font-size:14px !important;
+  }
+}
+
+
+/* ==========================================
+   CHARGE CELLS - CLEAR 7 STEP BATTERY
+========================================== */
+
+.chargeCells{
+  display:flex !important;
+  gap:3px !important;
+  justify-content:center !important;
+  align-items:center !important;
+  min-height:10px;
+}
+
+.chargeCells span{
+  display:block !important;
+  width:9px !important;
+  height:9px !important;
+  min-width:9px !important;
+  border-radius:2px !important;
+  border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.12);
+  box-sizing:border-box;
+}
+
+.chargeCells span.filled{
+  background:#ffd43b !important;
+  border-color:#fff0a0 !important;
+  box-shadow:0 0 6px rgba(255,210,50,.9);
+}
+
+.chargeCells span.empty{
+  opacity:.55;
+}
+
+.sideBonus .chargeCells{
+  max-width:none !important;
+  flex-wrap:nowrap !important;
+}
+
+.sideBonus .chargeCells span{
+  width:6px !important;
+  height:6px !important;
+  min-width:6px !important;
+}
+
+
+
+/* =========================================================
+   FINAL CASINO LADDER + WHEEL MOTOR
+========================================================= */
+
+.game{
+  position:relative;
+  overflow:hidden;
+}
+
+/* نردبان باریک و وسط */
+.ladderWindow{
+  left:20% !important;
+  width:60% !important;
+  height:350px !important;
+  bottom:auto;
+}
+
+/* پله‌ها */
+.step{
+  height:20px !important;
+  min-height:20px !important;
+  flex-basis:20px !important;
+  margin:0 4px;
+  border-radius:5px !important;
+  font-size:9px !important;
+  transition:
+    transform .22s ease,
+    filter .22s ease,
+    box-shadow .22s ease;
+}
+
+/* پله فعال کمی بزرگ می‌شود */
+.step.active{
+  transform:scale(1.10) !important;
+  z-index:10;
+}
+
+/* =========================================================
+   THREE BATTERY CARDS
+========================================================= */
+
+.sideBonus{
+  position:absolute !important;
+  z-index:30 !important;
+
+  width:16% !important;
+  min-height:112px !important;
+
+  top:125px !important;
+
+  display:flex !important;
+  flex-direction:column-reverse !important;
+  align-items:center !important;
+  justify-content:center !important;
+
+  gap:5px !important;
+  padding:7px 2px !important;
+
+  border-radius:13px !important;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(45,8,65,.96),
+      rgba(12,5,27,.96)
+    ) !important;
+
+  border:1px solid rgba(255,210,75,.65) !important;
+
+  box-shadow:
+    0 0 10px rgba(255,190,50,.18),
+    inset 0 0 12px rgba(255,255,255,.04) !important;
+
+  color:#fff !important;
+  text-align:center !important;
+}
+
+.leftBonus{
+  left:1% !important;
+}
+
+.centerBonus{
+  left:42% !important;
+  top:475px !important;
+  width:16% !important;
+  display:none !important;
+}
+
+.rightBonus{
+  right:1% !important;
+}
+
+.sideBonusIcon{
+  font-size:30px !important;
+  line-height:1 !important;
+}
+
+.sideBonus b{
+  font-size:10px !important;
+  letter-spacing:.4px;
+}
+
+.sideBonus small{
+  font-size:7px !important;
+  opacity:.85;
+}
+
+.sideBonus .chargeCells{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:2px !important;
+  justify-content:center !important;
+}
+
+.sideBonus .chargeCells span{
+  display:block !important;
+  width:6px !important;
+  height:13px !important;
+  min-width:6px !important;
+  border-radius:2px !important;
+
+  background:rgba(255,255,255,.10) !important;
+
+  border:1px solid rgba(255,255,255,.22) !important;
+}
+
+.sideBonus .chargeCells span.filled{
+  background:#ffd52f !important;
+  border-color:#fff2a0 !important;
+  box-shadow:0 0 5px #ffd52f !important;
+}
+
+/* =========================================================
+   MONEY DECOR
+========================================================= */
+
+.moneyDecor{
+  position:absolute !important;
+  z-index:12 !important;
+  font-size:22px !important;
+  opacity:.8;
+}
+
+.moneyDollar{
+  left:8% !important;
+  top:270px !important;
+}
+
+.moneyBitcoin{
+  right:8% !important;
+  top:270px !important;
+}
+
+.moneyGold{
+  left:8% !important;
+  top:320px !important;
+}
+
+/* =========================================================
+   X750
+========================================================= */
+
+.multiplier{
+  width:60% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  transform:none !important;
+}
+
+#topMultiplier{
+  font-size:26px !important;
+}
+
+/* =========================================================
+   WHEEL CONNECTED TO LADDER
+========================================================= */
+
+.controls{
+  margin-top:-8px !important;
+}
+
+.slotMachine{
+  width:58% !important;
+  max-width:300px !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+
+  border-radius:18px !important;
+
+  box-shadow:
+    0 0 20px rgba(255,0,190,.28),
+    inset 0 0 20px rgba(255,255,255,.03);
+}
+
+.slotTop{
+  min-height:34px !important;
+}
+
+.reelWindow{
+  height:74px !important;
+  border-radius:12px !important;
+  position:relative !important;
+  overflow:hidden !important;
+
+  margin-top:0 !important;
+}
+
+.reelItem{
+  height:37px !important;
+  min-height:37px !important;
+  font-size:15px !important;
+}
+
+.wheelResult{
+  min-height:25px !important;
+  padding:3px !important;
+}
+
+.spinButton{
+  min-height:44px !important;
+  border-radius:13px !important;
+  transition:
+    transform .12s ease,
+    filter .12s ease;
+}
+
+.spinButton:active{
+  transform:scale(.97);
+}
+
+/* موتور در حال چرخش */
+.slotMachine:has(.reel[style*="translateY(-"]){
+  box-shadow:
+    0 0 25px rgba(255,0,190,.42),
+    inset 0 0 20px rgba(255,255,255,.05);
+}
+
+/* START AUTO فعال */
+.start.autoRunning{
+  filter:brightness(1.18);
+  box-shadow:0 0 16px rgba(0,255,170,.5);
+}
+
+/* STOP */
+.cashSmall.stopRunning{
+  filter:brightness(1.08);
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+  .ladderWindow{
+    left:21% !important;
+    width:58% !important;
+    height:345px !important;
+  }
+
+  .step{
+    height:19px !important;
+    min-height:19px !important;
+    flex-basis:19px !important;
+    font-size:8px !important;
+    margin:0 3px;
+  }
+
+  .sideBonus{
+    width:17% !important;
+    min-height:105px !important;
+    top:125px !important;
+  }
+
+  .sideBonusIcon{
+    font-size:26px !important;
+  }
+
+  .sideBonus b{
+    font-size:8px !important;
+  }
+
+  .sideBonus small{
+    font-size:6px !important;
+  }
+
+  .sideBonus .chargeCells span{
+    width:5px !important;
+    min-width:5px !important;
+    height:12px !important;
+  }
+
+  .slotMachine{
+    width:56% !important;
+    max-width:260px !important;
+  }
+
+  .reelWindow{
+    height:70px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL LADDER / MYSTERY ALIGNMENT
+   ========================================================= */
+
+.ladderWindow{
+  overflow:hidden !important;
+}
+
+.ladder{
+  gap:3px !important;
+  flex-direction:column-reverse !important;
+  align-items:stretch !important;
+  transform-origin:center bottom !important;
+}
+
+.step{
+  box-sizing:border-box !important;
+  height:21px !important;
+  min-height:21px !important;
+  flex:0 0 21px !important;
+  margin:0 4px !important;
+  transform:none !important;
+}
+
+.mysteryImage{
+  position:relative !important;
+  width:calc(100% - 8px) !important;
+  height:21px !important;
+  min-height:21px !important;
+  flex:0 0 21px !important;
+  margin:0 4px !important;
+  padding:0 !important;
+  transform:none !important;
+  rotate:0deg !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+}
+
+.mysteryImage img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center !important;
+  transform:none !important;
+  rotate:0deg !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+
+@media(max-width:600px){
+
+  .step{
+    height:21px !important;
+    min-height:21px !important;
+    flex-basis:21px !important;
+  }
+
+  .mysteryImage{
+    height:21px !important;
+    min-height:21px !important;
+    flex-basis:21px !important;
+  }
+
+}
+
+
+/* ===== FIX LADDER: 120 REAL STEPS + MYSTERY AT BOTTOM ===== */
+
+.ladderWindow{
+  position:absolute !important;
+  overflow:hidden !important;
+}
+
+.ladder{
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  top:auto !important;
+
+  display:flex !important;
+  flex-direction:column-reverse !important;
+  gap:3px !important;
+
+  width:100% !important;
+  height:max-content !important;
+  min-height:0 !important;
+
+  align-items:stretch !important;
+
+  transform:translateY(0);
+  transition:transform .38s cubic-bezier(.2,.75,.15,1) !important;
+
+  box-sizing:border-box !important;
+}
+
+.ladder .step{
+  position:relative !important;
+
+  flex:0 0 21px !important;
+  width:calc(100% - 8px) !important;
+  height:21px !important;
+  min-height:21px !important;
+
+  margin:0 4px !important;
+
+  box-sizing:border-box !important;
+
+  transform:none !important;
+  rotate:0deg !important;
+}
+
+.ladder .mysteryImage{
+  position:relative !important;
+
+  flex:0 0 21px !important;
+  width:calc(100% - 8px) !important;
+  height:21px !important;
+  min-height:21px !important;
+
+  margin:0 4px !important;
+  padding:0 !important;
+
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+
+  transform:none !important;
+  rotate:0deg !important;
+}
+
+.ladder .mysteryImage img{
+  display:block !important;
+
+  width:100% !important;
+  height:100% !important;
+
+  margin:0 !important;
+  padding:0 !important;
+
+  object-fit:cover !important;
+  object-position:center !important;
+
+  transform:none !important;
+  rotate:0deg !important;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:600px){
+  .ladderWindow{
+    overflow:hidden !important;
+  }
+
+  .ladder .step,
+  .ladder .mysteryImage{
+    flex-basis:21px !important;
+    height:21px !important;
+    min-height:21px !important;
+  }
+}
+
+
+
+/* =========================================================
+   SAMIR GOLDEN CLIMB
+   FINAL 120-STEP LADDER + VERTICAL WHEEL
+   ========================================================= */
+
+.ladderWindow{
+  position:absolute !important;
+  overflow:hidden !important;
+  height:350px !important;
+}
+
+.ladder{
+  position:absolute !important;
+
+  left:0 !important;
+  right:0 !important;
+
+  top:auto !important;
+  bottom:0 !important;
+
+  width:100% !important;
+  height:max-content !important;
+  min-height:0 !important;
+
+  display:flex !important;
+  flex-direction:column-reverse !important;
+
+  gap:2px !important;
+
+  align-items:stretch !important;
+
+  transform-origin:center bottom !important;
+
+  transition:
+    transform .38s cubic-bezier(.2,.75,.15,1) !important;
+
+  will-change:transform !important;
+
+  box-sizing:border-box !important;
+}
+
+.ladder .step{
+  position:relative !important;
+
+  display:flex !important;
+
+  flex:0 0 19px !important;
+
+  width:calc(100% - 8px) !important;
+  height:19px !important;
+  min-height:19px !important;
+
+  margin:0 4px !important;
+
+  box-sizing:border-box !important;
+
+  transform:none !important;
+  rotate:0deg !important;
+}
+
+.ladder .mysteryImage{
+  position:relative !important;
+
+  display:block !important;
+
+  flex:0 0 19px !important;
+
+  width:calc(100% - 8px) !important;
+  height:19px !important;
+  min-height:19px !important;
+
+  margin:0 4px !important;
+  padding:0 !important;
+
+  box-sizing:border-box !important;
+
+  overflow:hidden !important;
+
+  transform:none !important;
+  rotate:0deg !important;
+
+  border-radius:5px !important;
+}
+
+.ladder .mysteryImage img{
+  display:block !important;
+
+  width:100% !important;
+  height:100% !important;
+
+  margin:0 !important;
+  padding:0 !important;
+
+  object-fit:cover !important;
+  object-position:center !important;
+
+  transform:none !important;
+  rotate:0deg !important;
+}
+
+.reel{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  will-change:transform !important;
+}
+
+.reelItem{
+  flex:0 0 74px !important;
+  height:74px !important;
+  min-height:74px !important;
+  box-sizing:border-box !important;
+}
+
+@media(max-width:600px){
+
+  .ladderWindow{
+    height:345px !important;
+    overflow:hidden !important;
+  }
+
+  .ladder .step,
+  .ladder .mysteryImage{
+    flex-basis:19px !important;
+    height:19px !important;
+    min-height:19px !important;
+  }
+
+}
+
+/* =========================================================
+   FINAL MYSTERY IMAGE — FULL REVEAL ONLY
+   Steps / ladder / wheel / camera untouched
+   ========================================================= */
+
+.ladder .mysteryImage {
+  flex: 0 0 260px !important;
+  width: calc(100% - 8px) !important;
+  height: 260px !important;
+  min-height: 260px !important;
+  margin: 0 4px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  display: block !important;
+  position: relative !important;
+  transform: none !important;
+}
+
+.ladder .mysteryImage img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+@media (max-width: 600px) {
+  .ladder .mysteryImage {
+    flex-basis: 240px !important;
+    height: 240px !important;
+    min-height: 240px !important;
+  }
+
+  .ladder .mysteryImage img {
+    object-fit: contain !important;
+  }
+}
+
+/* Mystery: 10 steps lower — steps untouched */
+.ladder .mysteryImage {
+  position: relative !important;
+  top: 210px !important;
+  margin-bottom: 210px !important;
+}
+
+
+/* =========================================================
+   MYSTERY FINAL — 10 STEP GAP AFTER STEP 120
+   Do NOT modify step dimensions
+   ========================================================= */
+
+.ladder .mysteryImage {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+
+  width: calc(100% - 8px) !important;
+
+  height: 260px !important;
+  min-height: 260px !important;
+  flex: 0 0 260px !important;
+
+  margin: 210px 4px 0 !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+
+.ladder .mysteryImage img {
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (max-width:600px) {
+  .ladder .mysteryImage {
+    height: 240px !important;
+    min-height: 240px !important;
+    flex-basis: 240px !important;
+    margin-top: 210px !important;
+  }
+}
+
+
+
+
+
+/* =========================================================
+   AUTHORITATIVE MYSTERY
+   Step 120 -> Mystery immediately below it.
+   Mystery is a REAL IMAGE, not a 19/21px step.
+   ========================================================= */
+
+.ladder .mysteryImage {
+  position: relative !important;
+
+  width: calc(100% - 8px) !important;
+  height: 260px !important;
+  min-height: 260px !important;
+  flex: 0 0 260px !important;
+
+  margin: 0 4px !important;
+  padding: 0 !important;
+
+  display: block !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+}
+
+.ladder .mysteryImage img {
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  transform: none !important;
+}
+
+.ladder .mysteryImage.mystery-revealed {
+  opacity: 1 !important;
+  clip-path: inset(0 0 0 0) !important;
+}
+
+/* =========================================================
+   FINAL MYSTERY FIX
+   120 steps stay unchanged.
+   Mystery image comes immediately after step 120
+   and is fully visible at the end.
+   Wheel untouched.
+   ========================================================= */
+
+.ladder .mysteryImage {
+  position: relative !important;
+  display: block !important;
+
+  flex: 0 0 260px !important;
+  width: calc(100% - 8px) !important;
+  height: 260px !important;
+  min-height: 260px !important;
+
+  margin: 0 4px !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+
+  transform: none !important;
+  rotate: 0deg !important;
+
+  border-radius: 10px !important;
+  opacity: 0 !important;
+}
+
+.ladder .mysteryImage.mystery-revealed {
+  opacity: 1 !important;
+}
+
+.ladder .mysteryImage img {
+  display: block !important;
+
+  width: 100% !important;
+  height: 260px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  transform: none !important;
+  rotate: 0deg !important;
+}
+
+@media (max-width: 600px) {
+  .ladder .mysteryImage {
+    flex-basis: 260px !important;
+    height: 260px !important;
+    min-height: 260px !important;
+  }
+
+  .ladder .mysteryImage img {
+    height: 260px !important;
+  }
+}
+
+/* ===== AMOUNT SELECTOR — SAFE ADDITION ===== */
+
+.amountSelector{
+  position:relative;
+  width:100%;
+  margin:4px 0 5px;
+  z-index:50;
+}
+
+#amountToggle{
+  width:100%;
+  height:28px;
+  border-radius:7px;
+  border:1px solid #8b5a18;
+  background:#171017;
+  color:#ffd34d;
+  font-size:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#amountToggle:active{
+  transform:scale(.98);
+}
+
+.amountSelector .costs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  margin-top:4px;
+}
+
+.amountSelector .costBtn{
+  height:28px;
+  border-radius:6px;
+  font-size:9px;
+}
+
+/* مخفی تا وقتی دکمه انتخاب مبلغ زده شود */
+.amountSelector .costs.amount-hidden{
+  display:none;
+}
+
+@media(max-width:600px){
+  .amountSelector{
+    margin:3px 0 4px;
+  }
+
+  #amountToggle{
+    height:27px;
+    font-size:9px;
+  }
+
+  .amountSelector .costBtn{
+    height:26px;
+    font-size:8px;
+  }
+}
+
+/* TEST ONLY — MOVE LUCK 777, NOT THE WHEEL */
+.wheelTitle{
+  position:relative !important;
+  top:-10px !important;
+}
+
+/* SAMIR TRADE UI */
+.tradePanel {
+  margin: 12px auto;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 215, 80, .28);
+  background: rgba(20, 20, 20, .72);
+  max-width: 520px;
+}
+
+.tradeTitle {
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-align: center;
+}
+
+.tradeRate {
+  margin: 5px 0 12px;
+  text-align: center;
+  font-size: 12px;
+  opacity: .75;
+}
+
+.tradeBox {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.tradeBox input,
+.tradeBox select,
+.tradeBox button {
+  min-height: 42px;
+  border-radius: 9px;
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.tradeBox input {
+  flex: 1 1 120px;
+  padding: 0 10px;
+}
+
+.tradeBox select {
+  flex: 1 1 150px;
+  padding: 0 8px;
+}
+
+.tradeBox button {
+  flex: 0 0 90px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.quickAmounts {
+  width: 100%;
+  display: flex;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.quickAmounts button {
+  flex: 1;
+  min-height: 34px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.tradePreview {
+  margin-top: 10px;
+  padding: 9px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  background: rgba(255,255,255,.05);
+}

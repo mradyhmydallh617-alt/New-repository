@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SAMIR GOLDEN CLIMB</title>
+<link rel="stylesheet" href="style.css?v=wheel-up-1">
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <b>SAMIR</b>
+    <span>GOLDEN CLIMB</span>
+  </div>
+
+  <div class="balance">
+    <small>BALANCE</small>
+    <strong id="balance">1,000</strong>
+    <em>POINTS</em>
+
+    <strong id="samirBalance">1,000</strong>
+    <em>SAMIR</em>
+  </div>
+</header>
+
+<section class="tradePanel" id="tradePanel">
+  <div class="tradeTitle">SAMIR ⇄ POINTS</div>
+
+  <div class="tradeRate">
+    1 SAMIR = 10 POINTS · FEE 1%
+  </div>
+
+  <div class="tradeBox">
+    <input
+      id="tradeAmount"
+      type="number"
+      min="1"
+      step="1"
+      placeholder="مقدار"
+    >
+
+    <select id="tradeDirection">
+      <option value="samirToPoints">SAMIR → POINTS</option>
+      <option value="pointsToSamir">POINTS → SAMIR</option>
+    </select>
+
+    <div class="quickAmounts">
+      <button type="button" data-trade-quick="100">100</button>
+      <button type="button" data-trade-quick="500">500</button>
+      <button type="button" data-trade-quick="1000">1,000</button>
+    </div>
+
+    <button id="tradeButton" type="button">
+      TRADE
+    </button>
+  </div>
+
+  <div id="tradePreview" class="tradePreview">
+    مقدار معامله را وارد کنید
+  </div>
+</section>
+
+
+<section class="stats">
+
+  <div class="stat">
+    <small>TOTAL REWARD</small>
+    <b id="reward">0</b>
+    <span>POINTS</span>
+  </div>
+
+  <div class="stat">
+    <small>CURRENT STEP</small>
+    <b>
+      <span id="step">0</span> / 120
+    </b>
+  </div>
+
+</section>
+
+<main class="game">
+
+  <div class="multiplier">
+    <span id="topMultiplier">X750</span>
+  </div>
+<div class="ladderArea">
+
+    <div class="sideBonus leftBonus">
+
+      <div class="sideBonusIcon">🍌</div>
+
+      <b>MOON</b>
+
+      <div
+        class="chargeCells bananaCells"
+        id="bananaCells">
+      </div>
+
+      <small>7 = +4</small>
+
+    </div>
+
+    
+  <div class="moneyDecor moneyDollar">$</div>
+  <div class="moneyDecor moneyBitcoin">₿</div>
+  <div class="moneyDecor moneyGold">◆</div>
+
+<div class="ladderWindow">
+
+      <div
+        class="ladder"
+        id="ladder">
+      </div>
+
+    </div>
+
+    <div class="sideBonus rightBonus">
+
+      <div class="sideBonusIcon">👩</div>
+
+      <b>EVA</b>
+
+      <div
+        class="chargeCells evaCells"
+        id="evaCells">
+      </div>
+
+      <small>7 = +4</small>
+
+    </div>
+
+  </div>
+
+  <div
+    class="player"
+    id="player">
+    <span>●</span>
+  </div>
+
+  <div class="rewardPanel">
+
+    <small>REWARD</small>
+
+    <strong id="pending">
+      0 POINTS
+    </strong>
+
+  </div>
+
+  <button
+    class="collect"
+    id="cash">
+    COLLECT
+  </button>
+
+  <div
+    class="status"
+    id="status">
+    آماده شروع بازی
+  </div>
+
+</main>
+
+<section class="controls">
+
+  <div class="wheelTitle">
+    LUCK 777
+  </div>
+
+  <div class="slotMachine">
+
+    <div class="slotTop">
+      <span>LUCKY REEL</span>
+      <b>777</b>
+    </div>
+
+    <div
+      class="reelWindow"
+      id="reelWindow">
+
+      <div
+        class="reel"
+        id="reel">
+      </div>
+
+      <div class="reelGlow"></div>
+
+      <div class="centerLine"></div>
+
+    </div>
+
+    <div class="wheelResult">
+
+      <small>CHANCE</small>
+
+      <strong id="wheelText">
+        آماده
+      </strong>
+
+    </div>
+
+    <button
+      class="spinButton"
+      id="spin">
+
+      <span>↻</span>
+
+      <b>SPIN</b>
+
+      <small>777</small>
+
+    </button>
+<div class="mainButtons">
+
+    <button
+      id="start"
+      class="start">
+      ▶ START AUTO
+    </button>
+
+    <button
+      id="cashSmall"
+      class="cashSmall">
+      ■ STOP
+    </button>
+
+  </div>
+
+  <div class="bottomTools">
+
+    <div class="amountSelector">
+      <button id="amountToggle" type="button">☰</button>
+      <div class="costs amount-hidden" id="costs"></div>
+    </div>
+    <button>⚡</button>
+
+    <button
+      id="bottomSpin"
+      class="toolSpin">
+      ↻
+    </button>
+
+    <button>?</button>
+    <button>⚙</button>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <span>
+    ● CONNECTION GOOD
+  </span>
+
+  <span>
+    ♢ FAIR PLAY
+  </span>
+
+  <span>
+    VERSION 2.2.0
+  </span>
+
+</footer>
+
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="game.js?v=telegram-connect-1"></script>
+
+</body>
+</html>
